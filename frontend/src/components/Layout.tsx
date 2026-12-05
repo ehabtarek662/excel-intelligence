@@ -4,7 +4,7 @@ import {
   BarChart3, Brain, Calculator, FileSpreadsheet, FileText, Home, Menu, Moon, Settings, Sun, Table2, UploadCloud, Workflow, X,
 } from "lucide-react";
 import { useApp } from "@/lib/store";
-import { cn } from "@/lib/utils";
+import { cn, HOSTED } from "@/lib/utils";
 import { Button } from "./ui/button";
 import { Select } from "./ui/input";
 
@@ -97,7 +97,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
             )}
           </div>
           <span className="hidden items-center gap-1.5 rounded-full border border-line px-2 py-1 text-[11px] text-muted sm:flex">
-            <span className="h-1.5 w-1.5 rounded-full bg-ok" /> Local · files stay on this machine
+            <span className="h-1.5 w-1.5 rounded-full bg-ok" /> {HOSTED ? "Hosted · files are processed on this server" : "Local · files stay on this machine"}
           </span>
           <Button variant="ghost" size="icon" onClick={toggleTheme} title={dark ? "Light mode" : "Dark mode"} aria-label="Toggle theme">
             {dark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
@@ -127,7 +127,9 @@ function Brand() {
 function SidebarFooter() {
   return (
     <div className="border-t border-line px-4 py-3 text-[10.5px] leading-relaxed text-muted">
-      Runs offline on your machine. Nothing is uploaded unless you connect an AI provider.
+      {HOSTED
+        ? "Hosted deployment: uploaded files are processed and stored on this server, not on your machine. Nothing is sent anywhere else unless you connect an AI provider."
+        : "Runs offline on your machine. Nothing is uploaded unless you connect an AI provider."}
     </div>
   );
 }

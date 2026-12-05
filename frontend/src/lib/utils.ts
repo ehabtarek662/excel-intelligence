@@ -12,3 +12,6 @@ export function download(name: string, data: Blob | string, type = "application/
   a.remove();
   setTimeout(() => URL.revokeObjectURL(url), 2000);
 }
+
+// True when the app is served from a real host rather than the user's own machine.
+export const HOSTED = typeof window !== "undefined" && !["localhost", "127.0.0.1", "::1", ""].includes(window.location.hostname);

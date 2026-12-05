@@ -8,6 +8,7 @@ import { Card, CardBody, CardHeader } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/feedback";
 import { when } from "@/lib/format";
+import { HOSTED } from "@/lib/utils";
 
 const FEATURES = [
   { icon: BarChart3, title: "Dynamic dashboard", text: "Charts are built from your actual columns, with filters, drill-down and per-chart export." },
@@ -30,13 +31,13 @@ export default function Home() {
       <section className="card relative overflow-hidden px-5 py-7 md:px-8 md:py-9">
         <div className="pointer-events-none absolute -right-20 -top-24 h-64 w-64 rounded-full bg-accent/15 blur-3xl" />
         <div className="relative max-w-2xl">
-          <Badge tone="accent"><Sparkles className="h-3 w-3" /> Works offline · no account needed</Badge>
+          <Badge tone="accent"><Sparkles className="h-3 w-3" /> {HOSTED ? "Hosted demo · no account needed" : "Works offline · no account needed"}</Badge>
           <h1 className="mt-3 text-2xl font-semibold leading-tight md:text-[30px]">
             Drop in a spreadsheet. Get the analysis, the dashboard and the report.
           </h1>
           <p className="mt-2.5 text-[14px] leading-relaxed text-muted">
             Excel Intelligence reads your workbook, profiles every column, works out the business numbers that matter,
-            and builds a dashboard and an Excel report you can hand to someone else. Your file stays on this machine.
+            and builds a dashboard and an Excel report you can hand to someone else. {HOSTED ? "On this hosted deployment your file is uploaded to and processed on the host's servers." : "Your file stays on this machine."}
           </p>
           <div className="mt-5 flex flex-wrap items-center gap-2">
             <Button variant="primary" size="lg" onClick={() => nav("/upload")}><UploadCloud className="h-4 w-4" /> Upload Excel or CSV</Button>
@@ -47,7 +48,7 @@ export default function Home() {
             )}
           </div>
           <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1 text-[11.5px] text-muted">
-            <span className="inline-flex items-center gap-1"><Lock className="h-3 w-3" /> Local processing</span>
+            <span className="inline-flex items-center gap-1"><Lock className="h-3 w-3" /> {HOSTED ? "Processed on this server" : "Local processing"}</span>
             <span className="inline-flex items-center gap-1"><ShieldCheck className="h-3 w-3" /> Files are never modified</span>
             {config && <span>Up to {config.max_upload_mb} MB · {config.max_rows.toLocaleString()} rows · .xlsx .xls .csv</span>}
           </div>

@@ -9,6 +9,7 @@ import { Progress, Alert, Spinner } from "@/components/ui/feedback";
 import { Badge } from "@/components/ui/badge";
 import { toast } from "@/components/ui/feedback";
 import { bytes, titleCase } from "@/lib/format";
+import { HOSTED } from "@/lib/utils";
 import { cn } from "@/lib/utils";
 
 type Stage = "idle" | "uploading" | "reading" | "choose" | "analyzing";
@@ -90,7 +91,7 @@ export default function Upload() {
     <div className="mx-auto max-w-5xl space-y-4">
       <div>
         <h1 className="text-lg font-semibold">Upload Excel</h1>
-        <p className="mt-0.5 text-[13px] text-muted">Excel (.xlsx, .xls) or CSV. Your file is copied into this app's data folder and the original is never modified.</p>
+        <p className="mt-0.5 text-[13px] text-muted">Excel (.xlsx, .xls) or CSV. {HOSTED ? "Your file is uploaded to this server's data folder and processed there; the original is never modified." : "Your file is copied into this app's data folder and the original is never modified."}</p>
       </div>
 
       {error && <Alert tone="error" title="That did not work" onClose={() => setError(null)}>{error}</Alert>}
