@@ -227,6 +227,7 @@ def _collect_formulas(ws: Any, sheet: RawSheet) -> None:
                 f = cell.value if isinstance(cell.value, str) else getattr(cell.value, "text", str(cell.value))
                 d["examples"].append({"cell": f"{col_letter(cell.column - 1)}{cell.row}", "formula": str(f)[:200]})
     sheet.formula_count = total
+    sheet.df.attrs['formula_columns'] = info
     sheet.formula_columns = info
     if total:
         empty_cached = int(sheet.df[list(info)].isna().to_numpy().sum()) if info else 0
