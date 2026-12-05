@@ -1,0 +1,7 @@
+**/node_modules
+**/dist
+desktop/release
+desktop/runtime
+backend/.pytest_cache
+**/__pycache__
+data

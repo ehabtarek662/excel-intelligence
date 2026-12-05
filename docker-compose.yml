@@ -1,0 +1,10 @@
+services:
+  excel-intelligence:
+    build: .
+    ports:
+      - "8000:8000"
+    volumes:
+      - ei-data:/data
+    restart: unless-stopped
+volumes:
+  ei-data:

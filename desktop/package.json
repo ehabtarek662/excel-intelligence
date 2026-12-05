@@ -1,0 +1,41 @@
+{
+  "name": "excel-intelligence-desktop",
+  "version": "1.0.0",
+  "description": "Excel Intelligence desktop app (offline Excel analysis)",
+  "main": "main.js",
+  "author": "ehab tarek",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "dist:win": "electron-builder --win nsis --x64",
+    "dist:linux": "electron-builder --linux AppImage"
+  },
+  "devDependencies": {
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.excelintelligence.desktop",
+    "productName": "Excel Intelligence",
+    "directories": { "output": "release", "buildResources": "build" },
+    "files": ["main.js", "preload.js", "package.json"],
+    "extraResources": [
+      { "from": "runtime", "to": "runtime" },
+      { "from": "../frontend/dist", "to": "ui" }
+    ],
+    "win": {
+      "target": [{ "target": "nsis", "arch": ["x64"] }],
+      "signAndEditExecutable": false,
+      "artifactName": "Excel-Intelligence-Setup-${version}.exe"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Excel Intelligence"
+    },
+    "linux": { "target": ["AppImage"], "category": "Office" }
+  }
+}

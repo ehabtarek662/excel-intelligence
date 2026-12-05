@@ -6,3 +6,6 @@ data/
 .venv/
 *.egg-info/
 release/
+desktop/runtime/
+desktop/release/
+data/
