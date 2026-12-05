@@ -291,8 +291,12 @@ def load_file(path: str, original_name: str | None = None, max_bytes: int = 50 *
         sheets = _load_xls(path, max_rows)
     else:
         sheets = _load_csv(path, max_rows, name)
+    empty = [s_.name for s_ in sheets if len(s_.df) == 0]
+    sheets = [s_ for s_ in sheets if len(s_.df) > 0]
     if not sheets:
-        raise FileRejected("No worksheet with data was found in this file.")
+        raise FileRejected("No worksheet with data rows was found" + (" (only headers or empty sheets)." if empty else "."))
     if len(sheets) > 60:
         raise FileRejected(f"The workbook has {len(sheets)} worksheets, above the supported limit of 60.")
+    if empty:
+        warnings.append("Skipped worksheet(s) without data rows: " + ", ".join(empty))
     return LoadedFile(filename=name, kind=kind, sheets=sheets, warnings=warnings)
