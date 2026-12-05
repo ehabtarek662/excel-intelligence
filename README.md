@@ -39,6 +39,17 @@ cd ../backend && python -m excel_intelligence --port 8000
 
 For development, run the API on :8000 and `npm run dev` in `frontend/` (Vite proxies `/api`).
 
+
+### Hosted demo (try it without installing anything)
+
+https://excel-intelligence-production.up.railway.app
+
+The same app, running on a server instead of your machine. On this hosted copy your spreadsheet is
+uploaded to and processed on the host's servers (and kept in that server's data folder), so it is not
+private to your computer the way the local and desktop versions are. The app says so in its own header
+when it detects it is being served from a host. Use it to try the flow with `samples/sales_demo.xlsx`;
+use the local or desktop version for real work.
+
 ### Docker
 
 ```bash
